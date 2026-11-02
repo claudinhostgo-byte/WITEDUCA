@@ -321,6 +321,7 @@ PAGINAS = {
     'nosotros/index.html': '/nosotros/',
     'recursos/index.html': '/recursos/',
     'seleccion-de-plataforma/index.html': '/seleccion-de-plataforma/',
+    'gobernanza-de-ia/index.html': '/gobernanza-de-ia/',
     'contacto/index.html': '/contacto/',
     'privacidad/index.html': '/privacidad/',
     '404.html': None,
