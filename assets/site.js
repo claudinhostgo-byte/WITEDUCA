@@ -158,6 +158,160 @@
     });
   });
 
+  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Ciclos con avance automático (Gobernanza de IA) ---------------------
+     El reloj es la animación CSS de .ciclo__barra: cuando termina, avanza al
+     siguiente. Así la pausa con hover sale del CSS y, con reduced-motion, no
+     hay animationend y el ciclo queda manual sin código extra. */
+  $$("[data-ciclo]").forEach(function (box) {
+    var items = $$("[data-ciclo-item]", box);
+    var panels = $$("[data-ciclo-panel]", box);
+    if (!items.length) return;
+    box.style.setProperty("--ciclo-ms", (Number(box.getAttribute("data-ciclo")) || 5000) + "ms");
+    box.style.setProperty("--ciclo-n", items.length);
+    var actual = 0;
+    var activar = function (n) {
+      actual = n;
+      items.forEach(function (it, j) {
+        it.classList.toggle("is-active", j === n);
+        it.classList.toggle("is-done", j < n);
+        it.setAttribute("aria-selected", String(j === n));
+        it.setAttribute("tabindex", j === n ? "0" : "-1");
+      });
+      panels.forEach(function (p, j) { p.hidden = j !== n; });
+      box.style.setProperty("--ciclo-i", n);
+    };
+    items.forEach(function (it, i) {
+      it.addEventListener("click", function () { activar(i); });
+      it.addEventListener("keydown", function (e) {
+        var paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!paso) return;
+        var n = (i + paso + items.length) % items.length;
+        activar(n); items[n].focus(); e.preventDefault();
+      });
+    });
+    box.addEventListener("animationend", function (e) {
+      if (e.target.classList.contains("ciclo__barra")) activar((actual + 1) % items.length);
+    });
+    activar(0);
+    // Solo corre mientras se ve: si no, al llegar a la sección estaría en
+    // cualquier punto y no en el primero.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { box.classList.toggle("is-corriendo", en.isIntersecting); });
+      }, { threshold: 0.3 }).observe(box);
+    } else {
+      box.classList.add("is-corriendo");
+    }
+  });
+
+  /* ---- Panel de control de ejemplo del hero (Gobernanza de IA) ------------
+     Datos ficticios. Los indicadores se cuentan desde las etapas de la tabla,
+     para que el panel sea coherente consigo mismo mientras se mueve. */
+  var agentes = $$("[data-agente]");
+  if (agentes.length) {
+    var ETAPAS = [["Solicitud", "pend"], ["Evaluación", "pend"], ["Aprobación", "pend"], ["Construcción", "obra"], ["Pruebas", "obra"], ["Publicado", "ok"], ["Monitoreo", "ok"], ["Retirado", "fin"]];
+    var azar = function (min, max) { return min + Math.random() * (max - min); };
+    var golpe = function (el) { el.classList.remove("is-cambio"); void el.offsetWidth; el.classList.add("is-cambio"); };
+    var grupoDe = function (li) { return ETAPAS[Number(li.getAttribute("data-etapa")) % ETAPAS.length]; };
+    var pintar = function (li) {
+      var e = grupoDe(li);
+      var est = $(".gov-cat__est", li);
+      est.textContent = e[0];
+      est.className = "gov-cat__est gov-cat__est--" + e[1];
+      // Solo consume lo que está en producción; en pruebas, un poco.
+      var uso = e[1] === "ok" ? azar(35, 95) : e[0] === "Pruebas" ? azar(5, 18) : 0;
+      $(".gov-cat__uso i", li).style.width = uso.toFixed(0) + "%";
+    };
+    var kpis = $$("[data-kpi]");
+    var contar = function () {
+      kpis.forEach(function (k) {
+        var n = agentes.filter(function (li) { return grupoDe(li)[1] === k.getAttribute("data-kpi"); }).length;
+        if (k.textContent !== String(n)) { k.textContent = String(n); golpe(k); }
+      });
+    };
+    var barras = $("[data-barras]");
+    var NBARRAS = 16;
+    var altura = function () { return azar(30, 100).toFixed(0) + "%"; };
+    if (barras) {
+      for (var b = 0; b < NBARRAS; b++) {
+        var i = document.createElement("i");
+        i.style.height = altura();
+        barras.appendChild(i);
+      }
+    }
+    agentes.forEach(pintar);
+    contar();
+    if (!sinMovimiento) {
+      // Salta de dos en dos para que no se lea como una cascada de arriba abajo.
+      var turno = 0;
+      setInterval(function () {
+        if (document.hidden) return;
+        var li = agentes[turno % agentes.length];
+        turno += 2;
+        li.setAttribute("data-etapa", String((Number(li.getAttribute("data-etapa")) + 1) % ETAPAS.length));
+        pintar(li);
+        golpe(li);
+        contar();
+      }, 1900);
+      // El gráfico corre un día hacia la izquierda y el consumo oscila.
+      setInterval(function () {
+        if (document.hidden) return;
+        if (barras && barras.firstElementChild) {
+          var hs = $$("i", barras).map(function (x) { return x.style.height; });
+          hs.shift();
+          hs.push(altura());
+          $$("i", barras).forEach(function (x, j) { x.style.height = hs[j]; });
+        }
+        agentes.forEach(function (li) { if (grupoDe(li)[1] === "ok") $(".gov-cat__uso i", li).style.width = azar(35, 95).toFixed(0) + "%"; });
+      }, 1300);
+    }
+  }
+
+  /* ---- Contadores que suben al entrar en pantalla ---- */
+  var contadores = $$("[data-contar]");
+  if (contadores.length && !sinMovimiento && "IntersectionObserver" in window) {
+    var ioContar = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        ioContar.unobserve(en.target);
+        var el = en.target, meta = Number(el.getAttribute("data-contar")) || 0, t0 = null;
+        var paso = function (t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min(1, (t - t0) / 1400);
+          el.textContent = String(Math.round(meta * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      });
+    }, { threshold: 0.5 });
+    contadores.forEach(function (el) { el.textContent = "0"; ioContar.observe(el); });
+  }
+
+  /* ---- Filtro de entregables (Gobernanza de IA) ---- */
+  var ent = $("[data-ent]");
+  if (ent) {
+    var listaEnt = $(".gov-ent__lista", ent);
+    var chipsEnt = $$(".chip[data-grupo]", ent);
+    var itemsEnt = $$("li[data-grupo]", ent);
+    chipsEnt.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var g = c.getAttribute("data-grupo"), k = 0;
+        chipsEnt.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+        itemsEnt.forEach(function (it) {
+          var ver = g === "todos" || it.getAttribute("data-grupo") === g;
+          it.hidden = !ver;
+          if (ver) it.style.setProperty("--k", k++);
+        });
+        // Reinicia la entrada escalonada también para los que ya se veían.
+        listaEnt.classList.remove("is-filtrando");
+        void listaEnt.offsetWidth;
+        listaEnt.classList.add("is-filtrando");
+      });
+    });
+  }
+
   /* ---- Formularios -> /api/contacto ---------------------------------------
      Hay exactamente dos en el sitio: el de /contacto/ y el del modal. Los dos
      usan este mismo manejador; antes estaba escrito solo para #form-contacto. */
