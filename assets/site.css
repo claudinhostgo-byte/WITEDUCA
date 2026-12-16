@@ -195,13 +195,14 @@ html:not(.js) .nav__btn::after { display: none; }
   .hero--plain { padding: 120px var(--pad) 48px; }
 }
 
-/* Hero de la home: dos puertas y una tira de clientes como prueba */
-.hero__doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 900px; }
-.hero__doors .card { padding: 30px 30px 28px; }
-.hero__doors .card__more { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.hero__doors .card__more a { color: var(--green-dark); }
-.hero__doors .card__more a:hover { color: var(--green); }
-.hero__proof { display: flex; align-items: center; gap: 16px 32px; flex-wrap: wrap; margin-top: 44px; }
+/* Hero de la home: cuatro puertas (Copilot y Claude, empresarial y personal)
+   y una tira de clientes como prueba */
+.hero__doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+.hero__doors .card { display: flex; flex-direction: column; padding: 28px 24px 24px; }
+.hero__doors .brandmark { height: 44px; align-self: flex-start; }
+.hero__doors .card h2 { margin-top: 20px; }
+.hero__doors .card .card__more { margin-top: auto; padding-top: 20px; color: var(--green-dark); }
+.hero__proof { display: flex; align-items: center; gap: 16px 32px; flex-wrap: wrap; margin-top: 56px; }
 .hero__proof-logos { position: relative; overflow: hidden; flex: 1 1 100%; min-width: 0; }
 .hero__proof-logos::before, .hero__proof-logos::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 1; pointer-events: none; }
 .hero__proof-logos::before { left: 0; background: linear-gradient(90deg, #FFFFFF, rgba(255,255,255,0)); }
@@ -211,11 +212,13 @@ html:not(.js) .nav__btn::after { display: none; }
 .hero__proof-logos img { height: 28px; width: auto; max-width: 150px; object-fit: contain; flex-shrink: 0; filter: grayscale(1); opacity: 0.72; transition: filter 200ms, opacity 200ms; }
 .hero__proof-logos img:hover { filter: none; opacity: 1; }
 @media (max-width: 900px) {
-  .hero__doors { grid-template-columns: 1fr; }
+  .hero__doors { margin-top: 36px; }
   .hero__proof { margin-top: 36px; }
   .hero__proof-logos img { height: 24px; max-width: 128px; }
   .hero__proof-track { gap: 18px 26px; animation-duration: 36s; }
 }
+@media (max-width: 1100px) { .hero__doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hero__doors { grid-template-columns: 1fr; gap: 14px; } }
 @media (prefers-reduced-motion: reduce) {
   .hero__proof-logos::before, .hero__proof-logos::after { display: none; }
   .hero__proof-track { animation: none; width: auto; flex-wrap: wrap; }
@@ -758,3 +761,4 @@ body.modal-abierto { overflow: hidden; }
 .duet__nota a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
 .duet__nota a:hover { color: #9BD86A; }
 #duet { scroll-margin-top: 80px; }
+article[id] { scroll-margin-top: 110px; }

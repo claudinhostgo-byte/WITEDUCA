@@ -37,7 +37,7 @@ JavaScript y para que funcione en móvil.
 
 | URL | Archivo | Página |
 |---|---|---|
-| `/` | `index.html` | Home — hero "Aprende IA con quienes la implementan", dos puertas y tira de clientes |
+| `/` | `index.html` | Home — hero "Formación en Copilot y Claude", cuatro puertas y tira de clientes |
 | `/oferta/` | `oferta/index.html` | Oferta Microsoft — 4 líneas de trabajo, 7 cursos in-company + carrusel de agentes IA |
 | `/adopcion-garantizada/` | `adopcion-garantizada/index.html` | Adopción Garantizada — programa ancla |
 | `/cursos-abiertos/` | `cursos-abiertos/index.html` | Cursos abiertos — segundo camino: personas, ejecutivos y equipos pequeños |
@@ -547,6 +547,21 @@ tiene que quedar declarado ahi.
   rechace el registro.
 
 ## El hero de la home
+
+**Actualizado el 16 de diciembre de 2026.** El titular es ahora *"Formación en
+Copilot y Claude para empresas y personas"* (descriptivo, sin eslogan) y las dos
+puertas pasaron a ser cuatro, cada una con el logo de su producto:
+
+| Tarjeta | Destino |
+|---|---|
+| Copilot empresarial | `/oferta/#cursos` |
+| Copilot personal | `/cursos-abiertos/#copilot` |
+| Claude empresarial | `/claude/#cursos` |
+| Claude personal | `/claude/#certificaciones` |
+
+"Personal" es la modalidad del curso (una persona se inscribe por su cuenta), no
+el plan de consumo de Microsoft ni de Anthropic. Lo que sigue documenta la
+versión anterior.
 
 Titular: **"Aprende IA con quienes la implementan."** Debajo, dos puertas —
 *Para tu organización* (a `/oferta/`) y *Para ti* (cursos abiertos y
