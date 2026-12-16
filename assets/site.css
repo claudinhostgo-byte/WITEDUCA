@@ -181,6 +181,7 @@ html:not(.js) .nav__btn::after { display: none; }
 .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pill--nuevo { gap: 10px; border-color: var(--green); background: var(--green-soft); color: var(--navy); font-weight: 500; transition: box-shadow 200ms, transform 200ms; }
 .pill--nuevo strong { padding: 2px 8px; border-radius: 999px; background: var(--green); color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pill__icono { height: 18px; width: auto; }
 .pill--nuevo:hover { color: var(--navy); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
 @media (prefers-reduced-motion: reduce) { .pill--nuevo:hover { transform: none; } }
 .blob { position: absolute; border-radius: 50%; pointer-events: none; }
@@ -745,6 +746,11 @@ body.modal-abierto { overflow: hidden; }
 @keyframes wit-flujo-v { from { background-position: 0 0; } to { background-position: 0 12px; } }
 
 /* ---------- Claude Duet (/claude/#duet) ---------- */
+/* Icono de Duet + nombre como texto: la captura de origen no trae un logotipo con
+   texto, solo el icono (ver tools/logos/prep-logos.py). */
+.duet__marca { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.duet__marca img { height: 34px; width: auto; }
+.duet__marca > span:not(.pill) { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: #FFFFFF; }
 .duet .card--glass .eyebrow { margin-bottom: 2px; font-size: 12px; color: #9BD86A; }
 .duet .card--glass h3 { margin-top: 8px; }
 .duet__nota { max-width: 82ch; }

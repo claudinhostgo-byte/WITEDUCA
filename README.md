@@ -64,6 +64,7 @@ assets/claude-logo.webp       lockup horizontal de Claude (hero de /claude/)
 assets/iconos/     iconos de las tarjetas de /oferta/. Ver "Iconos" mas abajo.
 assets/claude-mark.webp       la estrella de Claude, icono chico junto a títulos
 assets/anthropic-wordmark.webp  wordmark ANTHROPIC (sección de quién certifica)
+assets/duet-mark.webp         icono de Claude Duet (pill del hero y sección #duet de /claude/)
 tools/logos/       originales de los logos de terceros + prep-logos.py, el script
                    que recorta el aire y hace transparente el fondo plano para
                    regenerar los tres .webp de arriba. Vive fuera de assets/ para
@@ -744,6 +745,15 @@ preview. Tiene tres piezas:
    sirve, cómo lo incluimos en la formación (tres tarjetas) y una nota "Antes de
    activarlo" con límites, activación en Team, Enterprise y países excluidos.
 3. **Un tick en "Claude en el trabajo diario"** y **una FAQ** sobre si viene en el plan.
+
+**Logo de Duet:** solo el icono, en `assets/duet-mark.webp` (en la pill del hero a
+18 px y en la cabecera de la sección a 34 px, con "Claude Duet" como texto del
+sitio). Sale de una captura de la app (`tools/logos/logoduet-captura.png`, 198x56)
+procesada por `prep-logos.py`; el texto de esa captura es tipografía de Windows, no
+un logotipo, por eso no se usa. Es de baja resolución (el icono mide 22 px de alto en
+el original) y se ve algo suave en pantallas retina: **reemplazar la captura por un
+original de más resolución apenas exista** y volver a correr el script. Mismas
+reglas de uso nominativo que los logos de Claude y Anthropic.
 
 El CTA usa el interés nuevo **"Claude Duet"** (agregado en `INTERESES` de
 `build-nav.py`), para que Comercial reciba esos Leads separados y se pueda medir el
