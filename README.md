@@ -64,6 +64,7 @@ assets/claude-logo.webp       lockup horizontal de Claude (hero de /claude/)
 assets/iconos/     iconos de las tarjetas de /oferta/. Ver "Iconos" mas abajo.
 assets/claude-mark.webp       la estrella de Claude, icono chico junto a títulos
 assets/anthropic-wordmark.webp  wordmark ANTHROPIC (sección de quién certifica)
+assets/duet-mark.webp         icono de Claude Duet (pill del hero y sección #duet de /claude/)
 tools/logos/       originales de los logos de terceros + prep-logos.py, el script
                    que recorta el aire y hace transparente el fondo plano para
                    regenerar los tres .webp de arriba. Vive fuera de assets/ para
@@ -115,7 +116,8 @@ traducción de errores y el estado del botón son los mismos en los dos.
 ### Cómo se abre el modal
 
 Cualquier elemento con `data-form="<interes>"` lo abre y **precarga ese interes en
-el select**. Hay 44 disparadores repartidos en 19 valores distintos.
+el select**. Hay 50 disparadores repartidos en 23 valores distintos (conteo del
+16-12-2026).
 
 ```html
 <a class="btn btn--outline btn--sm"
@@ -175,7 +177,7 @@ Los valores tienen que coincidir en tres lugares o **la API rechaza el envio con
 **No editar ninguno de los tres a mano.** Se edita el catalogo del script y se
 corre `python tools/nav/build-nav.py`.
 
-Son 20 valores agrupados con `<optgroup>` por programa, curso, ecosistema y
+Son 24 valores agrupados con `<optgroup>` por programa, curso, ecosistema y
 asesoria, mas 4 valores de la version anterior del sitio que `lead.js` sigue
 aceptando — y que ya no se ofrecen en los select — para que un enlace viejo
 circulando por correo no falle al enviarse.
@@ -729,6 +731,54 @@ El formulario tiene el interés **"Formación en Claude"**, precargable con
 `/contacto/?interes=Formaci%C3%B3n%20en%20Claude`. Está en el `select` de
 `contacto/index.html` **y** en la lista `INTERESES` de `api/src/lead.js`: si se agrega
 en uno y no en el otro, la API rechaza el envío con `campos_invalidos`.
+
+### Claude Duet en `/claude/`
+
+Agregado el 16-12-2026, a una semana de que Anthropic sacara Duet del research
+preview. Tiene tres piezas:
+
+1. **Pill "Nuevo" en el hero** (`.pill--nuevo`, dentro de `.pills`), que enlaza a
+   `#duet`. Es lo primero que se ve al entrar. Va *dentro* del hero y no como franja
+   aparte, para no romper la regla de que la sección "Seamos claros" (no afiliación)
+   quede inmediatamente debajo del lockup.
+2. **Sección `#duet`** (navy, entre "Seamos claros" y `#cursos`): qué es, para qué
+   sirve, cómo lo incluimos en la formación (tres tarjetas) y una nota "Antes de
+   activarlo" con límites, activación en Team, Enterprise y países excluidos.
+3. **Un tick en "Claude en el trabajo diario"** y **una FAQ** sobre si viene en el plan.
+
+**Logo de Duet:** solo el icono, en `assets/duet-mark.webp` (en la pill del hero a
+18 px y en la cabecera de la sección a 34 px, con "Claude Duet" como texto del
+sitio). Sale de una captura de la app (`tools/logos/logoduet-captura.png`, 198x56)
+procesada por `prep-logos.py`; el texto de esa captura es tipografía de Windows, no
+un logotipo, por eso no se usa. Es de baja resolución (el icono mide 22 px de alto en
+el original) y se ve algo suave en pantallas retina: **reemplazar la captura por un
+original de más resolución apenas exista** y volver a correr el script. Mismas
+reglas de uso nominativo que los logos de Claude y Anthropic.
+
+El CTA usa el interés nuevo **"Claude Duet"** (agregado en `INTERESES` de
+`build-nav.py`), para que Comercial reciba esos Leads separados y se pueda medir el
+interés que genera el anuncio.
+
+**Datos verificados el 16-12-2026** en el anuncio de Anthropic
+(<https://claude.com/resources/articles/claude-duet-waitlist-lifted>) y en el centro de
+ayuda (<https://support.claude.com/en/articles/17631495-get-started-with-claude-duet>):
+planes Pro, Max, Ultra y Team sin costo adicional; mismos límites de uso del plan;
+Enterprise en beta privada; Chile y Perú en la lista de países; excluidos EEE, Reino
+Unido y Suiza; iOS, Android, Mac y web; en Team se activa por defecto el 17-12-2026
+salvo que el owner decida otra cosa.
+
+**Lo que a propósito no se dice:** que Duet funcione con Microsoft 365. Las páginas
+oficiales de Duet no lo mencionan entre sus conectores; no publicarlo hasta
+confirmarlo en la documentación de Anthropic.
+
+**Pendiente de validar con Operaciones:** el contenido de las tres tarjetas de
+"Cómo lo incluimos en nuestra formación" (módulo en el curso de entrada, sesión para
+administradores de Team, Duet en la asesoría de Política y Gobernanza) es una
+propuesta. Si cambia, actualizar también el tick y la FAQ.
+
+**Revisar esta sección cada vez que se toque:** la fecha de activación en Team y la
+lista de países van a quedar viejas; cuando Anthropic abra el EEE/Reino Unido/Suiza o
+Enterprise salga de beta, ajustar la nota "Antes de activarlo".
 
 ## Consultores: horas agendables — OCULTA HOY
 

@@ -106,6 +106,7 @@ INTERESES = [
     ]),
     ('Claude de Anthropic', [
         'Claude en el trabajo diario',
+        'Claude Duet',
         'Certificación Claude Associate',
         'Certificación Claude Developer',
         'Certificación Claude Architect – Foundations',

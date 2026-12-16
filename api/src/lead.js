@@ -29,6 +29,7 @@ const INTERESES = [
   'Curso abierto: Copilot en el trabajo diario',
   'Curso abierto: IA aplicada para líderes',
   'Claude en el trabajo diario',
+  'Claude Duet',
   'Certificación Claude Associate',
   'Certificación Claude Developer',
   'Certificación Claude Architect – Foundations',
