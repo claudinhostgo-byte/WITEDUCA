@@ -717,9 +717,16 @@ Estas reglas existen para no prometer lo que no controlamos:
 - **La certificación la emite Anthropic, no WITEDUCA**, y pertenece a la persona que
   rinde, no a la empresa. La página lo dice en el hero, en una sección propia, en la
   primera FAQ y en el pie legal. No cambiar ese lenguaje a "certifícate con nosotros".
-- **No se afirma que W-IT sea partner de Anthropic** mientras la postulación al Claude
-  Partner Network esté en curso. Cuando se resuelva, actualizar el hero y evaluar el
-  badge, siguiendo la guía de marca de Anthropic.
+- **No se afirma que W-IT sea partner de Anthropic.** Al 16 de diciembre de 2026 W-IT
+  está en nivel Registered del Claude Partner Network, que no permite usar la insignia
+  ni presentarse como partner; ambas cosas se habilitan en Certified (3 personas con
+  certificación activa). Sí se puede nombrar los productos, describir los servicios y
+  difundir las certificaciones del equipo. Al llegar a Certified: descargar la insignia
+  oficial del portal (Content > Partner Badges), ponerla en la nav y revisar el pie legal.
+- **Certificación del equipo:** el panel "Qué agrega WITEDUCA" de `/claude/` dice que
+  W-IT cuenta con una persona certificada como Associate – Foundations. La credencial
+  vence el 1 de diciembre de 2027. Actualizar si cambia la cantidad, la persona deja
+  W-IT o la credencial no se renueva.
 - **Solo se publica el precio del examen**, que es dato público de Anthropic (US$ 99 /
   125 / 125 / 175) y lo paga cada persona en su plataforma. El precio del curso de
   preparación no se publica: el CTA es cotizar.
@@ -1044,9 +1051,8 @@ mide 602 px. Al agregar o renombrar items del menu, **volver a medir**: el marge
   los cuatro cursos de preparación, y con Comercial el precio por persona y el precio
   in-company. Hasta entonces la página solo cotiza.
 
-- **Claude Partner Network**: confirmar el resultado de la postulación. Si W-IT queda
-  aceptada, revisar el hero de `/claude/`, el pie legal y la guía de uso de marca de
-  Anthropic antes de mostrar cualquier badge.
+- **Claude Partner Network**: W-IT está en Registered. Falta llegar a Certified para
+  mostrar la insignia (ver "Reglas de la línea Claude").
 
 - **Origen de los logos de Anthropic**: los tres archivos de `/assets/` se derivaron de
   imágenes públicas de terceros, no del kit de marca oficial de Anthropic. Reemplazarlos
