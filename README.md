@@ -723,6 +723,8 @@ Estas reglas existen para no prometer lo que no controlamos:
   certificación activa). Sí se puede nombrar los productos, describir los servicios y
   difundir las certificaciones del equipo. Al llegar a Certified: descargar la insignia
   oficial del portal (Content > Partner Badges), ponerla en la nav y revisar el pie legal.
+- **Nivel en Nosotros:** `/nosotros/` indica en texto, sin logo, que W-IT está en nivel
+  Registered y que eso no equivale a ser partner. Cambiarlo al pasar a Certified.
 - **Certificación del equipo:** el panel "Qué agrega WITEDUCA" de `/claude/` dice que
   W-IT cuenta con una persona certificada como Associate – Foundations. La credencial
   vence el 1 de diciembre de 2027. Actualizar si cambia la cantidad, la persona deja
