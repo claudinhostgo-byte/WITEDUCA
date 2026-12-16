@@ -69,6 +69,7 @@ tools/logos/       originales de los logos de terceros + prep-logos.py, el scrip
                    que recorta el aire y hace transparente el fondo plano para
                    regenerar los tres .webp de arriba. Vive fuera de assets/ para
                    que el script no quede servido en producción.
+tools/og/          build-og.py: genera assets/og-witeduca.png, la imagen para redes
 tools/nav/         build-nav.py: definicion unica de la nav y el footer, y los
                    inyecta en las 10 paginas. Ver "Navegacion" mas abajo.
 tools/dev/         serve.py: servidor local sin cache para revisar el sitio.
